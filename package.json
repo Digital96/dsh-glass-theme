@@ -1,0 +1,60 @@
+{
+  "name": "dsh-glass-theme",
+  "version": "1.0.0",
+  "description": "Liquid glass theme for DeepSeek Harness: a slowly drifting blue, cyan and violet field, frosted glass cards, inputs and menus, with light/dark, Bloom and reduced-motion support.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Digital <982029869@qq.com>",
+  "homepage": "https://github.com/Digital96/dsh-glass-theme#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Digital96/dsh-glass-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Digital96/dsh-glass-theme/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "theme",
+    "liquid-glass",
+    "glassmorphism"
+  ],
+  "scripts": {
+    "test": "node test/client.test.js",
+    "check": "node --check lib/client.js && node --check lib/index.js"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "icon.png",
+    "screenshots.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "manifestVersion": 1,
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  }
+}
