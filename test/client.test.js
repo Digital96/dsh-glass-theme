@@ -5,7 +5,7 @@ import vm from 'node:vm'
 
 const source = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
 const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-const SOURCE_ID = '@local/dsh-glass-theme'
+const SOURCE_ID = manifest.name
 const tokenNames = [
   '--dsw-alias-bg-base',
   '--dsw-alias-bg-layer-1',
@@ -321,4 +321,24 @@ test('gives a focused composer a glass edge instead of a solid brand ring', () =
     /:is\(\s*div\[class\*="_composer"\] div\[class\*="_card"\],\s*\[data-composer-seat\] div\[class\*="_card"\]\s*\):focus-within\s*\{[^}]*outline:\s*1px solid light-dark/,
   )
   assert.match(harness.style.textContent, /:focus-within\s*\{[^}]*0 0 0 4px light-dark/)
+})
+
+test('never puts a backdrop filter on the host of a fixed-position popover', () => {
+  const css = createHarness('light').style.textContent
+  assert.match(
+    css,
+    /:is\(\[role="dialog"\], \[role="menu"\], \[role="listbox"\]\)\s*\{\s*isolation:\s*isolate !important;[^}]*backdrop-filter:\s*none !important/,
+  )
+  assert.match(
+    css,
+    /:is\(\[role="dialog"\], \[role="menu"\], \[role="listbox"\]\)::before\s*\{[^}]*backdrop-filter:\s*var\(--dsh-liquid-glass-blur\) !important/,
+  )
+  const blurred = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+    .filter((match) => /backdrop-filter:\s*var\(--dsh-liquid-glass-blur\) !important/.test(match[2]))
+  assert.ok(blurred.length > 0, 'expected at least one surface to keep the glass blur')
+  for (const [, selector] of blurred) {
+    if (/\[role="(?:dialog|menu|listbox)"\]/.test(selector)) {
+      assert.match(selector.trimEnd(), /::before$/, `popover blur belongs on ::before, not ${selector.trim()}`)
+    }
+  }
 })
