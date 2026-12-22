@@ -1,7 +1,7 @@
 {
   "name": "dsh-glass-theme",
   "version": "1.0.1",
-  "description": "Liquid glass theme for DeepSeek Harness: a slowly drifting blue, cyan and violet field, frosted glass cards, inputs and menus, with light/dark, Bloom and reduced-motion support.",
+  "description": "为 DeepSeek Harness 原生实现的液态玻璃主题：缓慢漂移的蓝、青、紫色场之上，侧栏、卡片、输入框与菜单呈半透明磨砂质感，支持浅色与深色、Bloom 动效与降低动效。",
   "type": "module",
   "license": "MIT",
   "author": "Digital <982029869@qq.com>",
