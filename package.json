@@ -1,6 +1,6 @@
 {
   "name": "dsh-glass-theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Liquid glass theme for DeepSeek Harness: a slowly drifting blue, cyan and violet field, frosted glass cards, inputs and menus, with light/dark, Bloom and reduced-motion support.",
   "type": "module",
   "license": "MIT",

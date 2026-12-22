@@ -93,7 +93,8 @@ DSH 的 `ui-theme` 设置只持久化 `light`、`dark`、`system` 三种偏好�
 ### 玻璃层如何工作
 
 - 页面背景：一层缓慢漂移的色场，由 `prefers-reduced-motion` 控制启停。
-- 组件表面：为 `aside`、侧栏、顶栏、输入框卡片、`[role=dialog]`、`[role=menu]`、`[role=listbox]` 添加半透明填充、内描边和 `backdrop-filter: blur(...) saturate(...)`。
+- 组件表面：为 `aside`、侧栏、顶栏、输入框卡片添加半透明填充、内描边和 `backdrop-filter: blur(...) saturate(...)`。
+- 弹出层：`[role=dialog]`、`[role=menu]`、`[role=listbox]` 的模糊改由 `::before` 层绘制，宿主自身不挂滤镜——否则它会成为内部 `position: fixed` 子菜单的包含块，外壳按视口写好的坐标被重复计算，子菜单整体偏移（例如「移动到工作区」飞出菜单）。
 - 指针高光：鼠标位置通过 CSS 变量传入，在玻璃边缘形成跟随指针的柔光，低动态偏好下自动关闭。
 - 回退：无 `backdrop-filter` 时退回半透明纯色表面；降低透明度、强制颜色模式下进一步减薄装饰。
 
@@ -112,6 +113,7 @@ cordis.patch.yml    插件注入层
 test/client.test.js 主题生命周期与对比度测试
 icon.svg / icon.png 原创图标
 preview-light.png   浅色主题（新会话页）截图
+preview-menu.png    玻璃会话菜单与其「在应用中打开」子菜单截图
 ```
 
 ## 开发与验证
